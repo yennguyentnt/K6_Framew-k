@@ -1,0 +1,42 @@
+[
+    {
+        "email": "testuser_1_1777965380426@mailtest.com",
+        "password": "Test@1234!"
+    },
+    {
+        "email": "testuser_1_1777965378299@mailtest.com",
+        "password": "Test@1234!"
+    },
+    {
+        "email": "testuser_3_1777965378299@mailtest.com",
+        "password": "Test@1234!"
+    },
+    {
+        "email": "testuser_2_1777965376197@mailtest.com",
+        "password": "Test@1234!"
+    },
+    {
+        "email": "testuser_3_1777965376182@mailtest.com",
+        "password": "Test@1234!"
+    },
+    {
+        "email": "testuser_1_1777965376181@mailtest.com",
+        "password": "Test@1234!"
+    },
+    {
+        "email": "testuser_3_1777965374001@mailtest.com",
+        "password": "Test@1234!"
+    },
+    {
+        "email": "testuser_2_1777965374001@mailtest.com",
+        "password": "Test@1234!"
+    },
+    {
+        "email": "testuser_4_1777965373986@mailtest.com",
+        "password": "Test@1234!"
+    },
+    {
+        "email": "testuser_1_1777965373986@mailtest.com",
+        "password": "Test@1234!"
+    }
+]

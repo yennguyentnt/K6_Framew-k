@@ -1,0 +1,181 @@
+# .github/workflows/k6-performance.yml
+#
+# Runs K6 performance tests on every push to main and on pull requests.
+# Results stream to Grafana Cloud when running on main branch.
+# HTML reports are uploaded as workflow artifacts on every run.
+#
+# Required GitHub Secrets (Settings → Secrets → Actions):
+#   K6_CLOUD_TOKEN       → Grafana Cloud k6 API token
+#   K6_CLOUD_PROJECT_ID  → Numeric project ID from Grafana Cloud
+#   DB_HOST              → NopCommerce SQL Server host (staging)
+#   DB_PORT              → SQL Server port (default 1433)
+#   DB_NAME              → Database name (default NopCommerce)
+#   DB_USER              → SQL Server username
+#   DB_PASSWORD          → SQL Server password
+#   DB_TEST_PASSWORD     → Shared password for test accounts
+
+name: K6 Performance Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  # Allow manual trigger from GitHub UI with environment choice
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: 'Target environment'
+        required: true
+        default: 'staging'
+        type: choice
+        options: [local, staging, production]
+      scenario:
+        description: 'Scenario to run'
+        required: true
+        default: 'all'
+        type: choice
+        options: [all, register, browse-cart]
+
+env:
+  # Default to staging in CI; override via workflow_dispatch input
+  TARGET_ENV: ${{ github.event.inputs.environment || 'staging' }}
+  SCENARIO:   ${{ github.event.inputs.scenario   || 'all'     }}
+
+jobs:
+  # ── Job 1: Build custom k6 binary with xk6-sql ──────────────────────────────
+  build-k6:
+    name: Build k6 + xk6-sql
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.22'
+
+      - name: Install xk6
+        run: go install go.k6.io/xk6/cmd/xk6@latest
+
+      - name: Build custom k6 binary
+        run: |
+          xk6 build \
+            --with github.com/grafana/xk6-sql \
+            --with github.com/grafana/xk6-sql-driver-sqlserver
+
+      - name: Upload k6 binary
+        uses: actions/upload-artifact@v4
+        with:
+          name: k6-binary
+          path: ./k6
+          retention-days: 1
+
+  # ── Job 2: Scenario 1 – Register ────────────────────────────────────────────
+  test-register:
+    name: Scenario 1 — Register
+    runs-on: ubuntu-latest
+    needs: build-k6
+    if: ${{ env.SCENARIO == 'all' || env.SCENARIO == 'register' }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download k6 binary
+        uses: actions/download-artifact@v4
+        with:
+          name: k6-binary
+      - run: chmod +x ./k6
+
+      - name: Create reports directory
+        run: mkdir -p reports
+
+      - name: Run register scenario
+        env:
+          ENV:                  ${{ env.TARGET_ENV }}
+          K6_CLOUD:             ${{ github.ref == 'refs/heads/main' && 'true' || 'false' }}
+          K6_CLOUD_TOKEN:       ${{ secrets.K6_CLOUD_TOKEN }}
+          K6_CLOUD_PROJECT_ID:  ${{ secrets.K6_CLOUD_PROJECT_ID }}
+        run: |
+          if [ "$K6_CLOUD" = "true" ]; then
+            ./k6 cloud --env ENV=$ENV scenarios/register.test.js
+          else
+            ./k6 run  --env ENV=$ENV scenarios/register.test.js
+          fi
+
+      - name: Upload HTML report
+        if: always()   # upload even if the test fails
+        uses: actions/upload-artifact@v4
+        with:
+          name: report-register
+          path: reports/register-*.html
+          retention-days: 30
+
+  # ── Job 3: Scenario 2 – Browse & Cart ───────────────────────────────────────
+  test-browse-cart:
+    name: Scenario 2 — Browse & Cart
+    runs-on: ubuntu-latest
+    needs: build-k6
+    if: ${{ env.SCENARIO == 'all' || env.SCENARIO == 'browse-cart' }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download k6 binary
+        uses: actions/download-artifact@v4
+        with:
+          name: k6-binary
+      - run: chmod +x ./k6
+
+      - name: Create reports directory
+        run: mkdir -p reports
+
+      - name: Run browse-and-cart scenario
+        env:
+          ENV:                  ${{ env.TARGET_ENV }}
+          K6_CLOUD:             ${{ github.ref == 'refs/heads/main' && 'true' || 'false' }}
+          K6_CLOUD_TOKEN:       ${{ secrets.K6_CLOUD_TOKEN }}
+          K6_CLOUD_PROJECT_ID:  ${{ secrets.K6_CLOUD_PROJECT_ID }}
+          DB_HOST:              ${{ secrets.DB_HOST }}
+          DB_PORT:              ${{ secrets.DB_PORT }}
+          DB_NAME:              ${{ secrets.DB_NAME }}
+          DB_USER:              ${{ secrets.DB_USER }}
+          DB_PASSWORD:          ${{ secrets.DB_PASSWORD }}
+          DB_TEST_PASSWORD:     ${{ secrets.DB_TEST_PASSWORD }}
+          DB_USER_LIMIT:        '20'
+        run: |
+          if [ "$K6_CLOUD" = "true" ]; then
+            ./k6 cloud --env ENV=$ENV scenarios/browse_and_cart.test.js
+          else
+            ./k6 run  --env ENV=$ENV scenarios/browse_and_cart.test.js
+          fi
+
+      - name: Upload HTML report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: report-browse-cart
+          path: reports/browse-cart-*.html
+          retention-days: 30
+
+  # ── Job 4: Threshold gate ─────────────────────────────────────────────────
+  # Both test jobs exit with code 1 if a threshold is breached — GitHub
+  # Actions marks the workflow as failed automatically.
+  # This summary job is a convenience to see pass/fail in one place.
+  summary:
+    name: Test summary
+    runs-on: ubuntu-latest
+    needs: [test-register, test-browse-cart]
+    if: always()
+    steps:
+      - name: Check results
+        run: |
+          REG="${{ needs.test-register.result }}"
+          BRW="${{ needs.test-browse-cart.result }}"
+          echo "Register:     $REG"
+          echo "Browse+Cart:  $BRW"
+          if [ "$REG" = "failure" ] || [ "$BRW" = "failure" ]; then
+            echo "One or more scenarios breached thresholds."
+            exit 1
+          fi
+          echo "All scenarios passed."

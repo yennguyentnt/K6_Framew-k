@@ -1,0 +1,33 @@
+{
+  "name": "k6-performance-framework",
+  "version": "1.0.0",
+  "description": "Reusable K6 framework — NopCommerce + k6 test API + GoREST",
+  "type": "module",
+  "scripts": {
+    "productAdd": "node scripts/generate-products.js",
+    "k6": "node scripts/k6run.js",
+    "test:register": "node scripts/k6run.js scenarios/register.test.js",
+    "test:register:cloud": "node scripts/k6run.js cloud scenarios/register.test.js",
+    "test:browse-cart": "node scripts/k6run.js scenarios/browse_and_cart.test.js",
+    "test:browse-cart:file": "node scripts/k6run.js --env USE_FILE=true scenarios/browse_and_cart.test.js",
+    "test:browse-cart:db": "node scripts/k6run.js scenarios/browse_and_cart_db.test.js",
+    "test:browse-cart:cloud": "node scripts/k6run.js cloud scenarios/browse_and_cart.test.js",
+    "test:api-register": "node scripts/k6run.js scenarios/k6api_register.test.js",
+    "test:api-crocodile": "node scripts/k6run.js scenarios/k6api_crocodile.test.js",
+    "test:gorest-create": "node scripts/k6run.js scenarios/gorest_create_users.test.js",
+    "test:gorest-crud": "node scripts/k6run.js scenarios/gorest_crud.test.js",
+    "test:gorest-all": "npm run test:gorest-create && npm run test:gorest-crud",
+    "test:all": "npm run test:register && npm run test:browse-cart && npm run test:api-register && npm run test:api-crocodile && npm run test:gorest-all"
+  },
+  "dependencies": {
+    "mssql": "^10.0.4",
+    "dotenv": "^16.4.5"
+  },
+  "keywords": [
+    "k6",
+    "performance",
+    "nopcommerce",
+    "gorest",
+    "load-testing"
+  ]
+}

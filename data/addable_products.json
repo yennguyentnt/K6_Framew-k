@@ -1,0 +1,188 @@
+[
+  {
+    "url": "http://localhost:5000/digital-storm-vanquish-custom-performance-pc",
+    "productId": "2",
+    "productName": "Digital Storm VANQUISH Custom Performance PC",
+    "categoryPath": "/desktops"
+  },
+  {
+    "url": "http://localhost:5000/lenovo-ideacentre",
+    "productId": "3",
+    "productName": "Lenovo IdeaCentre",
+    "categoryPath": "/desktops"
+  },
+  {
+    "url": "http://localhost:5000/asus-laptop",
+    "productId": "5",
+    "productName": "Asus Laptop",
+    "categoryPath": "/notebooks"
+  },
+  {
+    "url": "http://localhost:5000/hp-envy-156-inch-sleekbook",
+    "productId": "8",
+    "productName": "HP Envy 15.6-Inch Sleekbook",
+    "categoryPath": "/notebooks"
+  },
+  {
+    "url": "http://localhost:5000/hp-spectre-xt-pro-ultrabook",
+    "productId": "7",
+    "productName": "HP Spectre XT Pro UltraBook",
+    "categoryPath": "/notebooks"
+  },
+  {
+    "url": "http://localhost:5000/lenovo-thinkpad-carbon-laptop",
+    "productId": "9",
+    "productName": "Lenovo Thinkpad Carbon Laptop",
+    "categoryPath": "/notebooks"
+  },
+  {
+    "url": "http://localhost:5000/samsung-premium-ultrabook",
+    "productId": "6",
+    "productName": "Samsung Premium Ultrabook",
+    "categoryPath": "/notebooks"
+  },
+  {
+    "url": "http://localhost:5000/adobe-photoshop",
+    "productId": "10",
+    "productName": "Adobe Photoshop",
+    "categoryPath": "/software"
+  },
+  {
+    "url": "http://localhost:5000/microsoft-windows-os",
+    "productId": "11",
+    "productName": "Microsoft Windows OS",
+    "categoryPath": "/software"
+  },
+  {
+    "url": "http://localhost:5000/sound-forge-pro-recurring",
+    "productId": "12",
+    "productName": "Sound Forge Pro (recurring)",
+    "categoryPath": "/software"
+  },
+  {
+    "url": "http://localhost:5000/apple-icam",
+    "productId": "17",
+    "productName": "Apple iCam",
+    "categoryPath": "/camera-photo"
+  },
+  {
+    "url": "http://localhost:5000/leica-t-mirrorless-digital-camera",
+    "productId": "16",
+    "productName": "Leica T Mirrorless Digital Camera",
+    "categoryPath": "/camera-photo"
+  },
+  {
+    "url": "http://localhost:5000/nikon-d5500-dslr",
+    "productId": "14",
+    "productName": "Nikon D5500 DSLR",
+    "categoryPath": "/camera-photo"
+  },
+  {
+    "url": "http://localhost:5000/apple-iphone-16-128gb",
+    "productId": "21",
+    "productName": "Apple iPhone 16 128GB",
+    "categoryPath": "/cell-phones"
+  },
+  {
+    "url": "http://localhost:5000/htc-one-mini-blue",
+    "productId": "19",
+    "productName": "HTC One Mini Blue",
+    "categoryPath": "/cell-phones"
+  },
+  {
+    "url": "http://localhost:5000/htc-smartphone",
+    "productId": "18",
+    "productName": "HTC smartphone",
+    "categoryPath": "/cell-phones"
+  },
+  {
+    "url": "http://localhost:5000/nokia-lumia-1020",
+    "productId": "20",
+    "productName": "Nokia Lumia 1020",
+    "categoryPath": "/cell-phones"
+  },
+  {
+    "url": "http://localhost:5000/samsung-galaxy-s24-256gb",
+    "productId": "22",
+    "productName": "Samsung Galaxy S24 256GB",
+    "categoryPath": "/cell-phones"
+  },
+  {
+    "url": "http://localhost:5000/beats-pill-wireless-speaker",
+    "productId": "23",
+    "productName": "Beats Pill Wireless Speaker",
+    "categoryPath": "/others"
+  },
+  {
+    "url": "http://localhost:5000/portable-sound-speakers",
+    "productId": "25",
+    "productName": "Portable Sound Speakers",
+    "categoryPath": "/others"
+  },
+  {
+    "url": "http://localhost:5000/universal-7-8-inch-tablet-cover",
+    "productId": "24",
+    "productName": "Universal 7-8 Inch Tablet Cover",
+    "categoryPath": "/others"
+  },
+  {
+    "url": "http://localhost:5000/nike-sb-zoom-stefan-janoski-medium-mint",
+    "productId": "28",
+    "productName": "Nike SB Zoom Stefan Janoski &quot;Medium Mint&quot;",
+    "categoryPath": "/shoes"
+  },
+  {
+    "url": "http://localhost:5000/levis-511-jeans",
+    "productId": "32",
+    "productName": "Levi&#x27;s 511 Jeans",
+    "categoryPath": "/clothing"
+  },
+  {
+    "url": "http://localhost:5000/oversized-women-t-shirt",
+    "productId": "30",
+    "productName": "Oversized Women T-Shirt",
+    "categoryPath": "/clothing"
+  },
+  {
+    "url": "http://localhost:5000/ray-ban-aviator-sunglasses",
+    "productId": "35",
+    "productName": "Ray Ban Aviator Sunglasses",
+    "categoryPath": "/accessories"
+  },
+  {
+    "url": "http://localhost:5000/night-visions",
+    "productId": "45",
+    "productName": "Night Visions",
+    "categoryPath": "/digital-downloads"
+  },
+  {
+    "url": "http://localhost:5000/fahrenheit-451-by-ray-bradbury",
+    "productId": "36",
+    "productName": "Fahrenheit 451 by Ray Bradbury",
+    "categoryPath": "/books"
+  },
+  {
+    "url": "http://localhost:5000/first-prize-pies",
+    "productId": "37",
+    "productName": "First Prize Pies",
+    "categoryPath": "/books"
+  },
+  {
+    "url": "http://localhost:5000/pride-and-prejudice",
+    "productId": "38",
+    "productName": "Pride and Prejudice",
+    "categoryPath": "/books"
+  },
+  {
+    "url": "http://localhost:5000/flower-girl-bracelet",
+    "productId": "40",
+    "productName": "Flower Girl Bracelet",
+    "categoryPath": "/jewelry"
+  },
+  {
+    "url": "http://localhost:5000/vintage-style-engagement-ring",
+    "productId": "41",
+    "productName": "Vintage Style Engagement Ring",
+    "categoryPath": "/jewelry"
+  }
+]
